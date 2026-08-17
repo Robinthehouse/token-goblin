@@ -1,0 +1,36 @@
+/*
+ * The page itself must stay fully transparent — anything opaque here shows up
+ * as a grey box floating on the user's desktop.
+ */
+:root {
+  --goblin-body: #6ee7a5;
+  --goblin-ink: #14342a;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  /* The window is click-through except over the body; never show a text cursor. */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Only set while the pointer is actually over the goblin. */
+body.grabbable {
+  cursor: grab;
+}
+body.grabbing {
+  cursor: grabbing;
+}
